@@ -1,0 +1,31 @@
+- `[x]` Optimize Zustand store route transition states
+  - `[x]` Add `isNavigating` state and `setIsNavigating` action in `lib/store.ts`
+  - `[x]` Optimize `initStore` to return early if `isHydrated` is true
+- `[x]` Integrate route transition loading bar in `AppShell`
+  - `[x]` Reset `isNavigating` on `pathname` change in `AppShell.tsx`
+  - `[x]` Render pulsing top progress loading line when `isNavigating` is true
+- `[x]` Intercept sidebar link clicks to set `isNavigating` to true
+  - `[x]` In `Sidebar.tsx`, use custom click handlers with `router.push()` to update `isNavigating` instantly
+- `[x]` Polish Settings page spacing, heights, and cased labels
+  - `[x]` Fix duplicate syntax error block at the end of `app/(app)/settings/page.tsx`
+  - `[x]` Convert uppercase block labels in Settings to clean Title Case
+  - `[x]` Set all setting inputs, select triggers, and action buttons to height `h-12`
+  - `[x]` Standardize spacing and vertical card elements
+- `[x]` Polish TopBar Researcher Account dropdown menu
+  - `[x]` Align dropdown padding, font-size (`text-sm`), and colors to Screenshot 2
+  - `[x]` Set avatar initials in `AvatarFallback` to `AC`
+  - `[x]` Style "Clear History" and "Sign Out of API" with red text and red icons
+- `[x]` Add "My Preferences" profiles to skip clarifying questions
+  - `[x]` Add `usePreferencesProfile` and visual preset defaults to `store.ts`
+  - `[x]` Build form controls in `app/(app)/preferences/page.tsx` for layout, color, and DPI configs
+  - `[x]` Intercept prompt generation to bypass questions when profile is active
+- `[x]` Add "Paper Chat" Copilot tab
+  - `[x]` Design Gemini service function `getPaperFigureSuggestions` in `lib/gemini.ts`
+  - `[x]` Maintain local `chatHistory` state persisted in electron database
+  - `[x]` Render suggested figures with a single-click "Generate Figure" trigger redirecting to dashboard
+- `[x]` Add "Idea to Paper" Novelty Gap and docx generator tab
+  - `[x]` Add getMarketNoveltyGaps and generatePaperDraft helper functions to `lib/gemini.ts`
+  - `[x]` Add file:write IPC channel to `electron/main.ts` and `lib/electron-bridge.ts` to export docx files
+  - `[x]` Build `app/(app)/idea-to-paper/page.tsx` with Gap novelties, drafting pipeline, and times-new-roman Word document preview layout
+  - `[x]` Use pure-JS `docx` Packer to compile and download Word Documents
+- `[/]` Verify changes with Next.js build
